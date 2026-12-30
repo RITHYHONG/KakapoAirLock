@@ -1,0 +1,31 @@
+name: macOS Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, Test & Verify Bundle (Apple Silicon)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify shell scripts syntax
+        run: bash -n scripts/*.sh
+
+      - name: Run unit and state-machine test suites
+        run: swift test --filter "PresenceGuardUnitTests|PresenceGuardStateMachineTests"
+
+      - name: Build release .app bundle and verify ad-hoc signature
+        run: |
+          chmod +x scripts/*.sh scripts/*.swift
+          ./scripts/build-app.sh release
+          codesign --verify --deep --strict --verbose=2 build/PresenceGuard.app

@@ -1,0 +1,21 @@
+# Swift Package Manager & Xcode build artifacts
+.build/
+.swiftpm/
+build/
+dist/
+DerivedData/
+*.xcresult
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# macOS & Editor metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+
+# Local environment secrets (never commit)
+.env
+.env.*
